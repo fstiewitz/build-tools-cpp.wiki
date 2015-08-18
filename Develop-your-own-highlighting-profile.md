@@ -13,6 +13,8 @@ module.exports =
 
     scopes: ['source.my-compiler']
 
+    default_extensions: ['ext']
+
     regex_string: '
     (?<file> [\\S]+\\.(?extensions)): #File \n
     (?<row> [\\d]+)? #Row \n
@@ -54,6 +56,9 @@ Required: This is the name that will be shown in the command pane when selecting
 
 ### scopes
 Required: This array contains scope selectors for file highlighting.
+
+### default_extensions
+Optional: Array of file extensions (without the dot) to use when scope selectors are not available. This is important if your profile depends on non-core language packages.
 
 ### constructor
 Required: `build-tools` uses [XRegExp](http://xregexp.com/) to parse input. The `constructor` should be used to set up all regular expressions. Call `@createRegex` to create them.
@@ -114,7 +119,7 @@ Profile.profile 'My Compiler', {
   stderr:
     profile: 'my_comp' #Key used in lib/profiles/profiles.coffee
     highlighting: 'hc'
-}, 'stderr', [scopes],
+}, 'stderr',
 [
   'Example'
   'Compiler'
