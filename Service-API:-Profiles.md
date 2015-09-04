@@ -17,7 +17,7 @@ A profile is a class that is used by `build-tools` to highlight the output of a 
 ## Provide the profile
 
 ```coffee
-provideLinter: ->
+provideProfile: ->
   key: 'test' # Unique key for internal use
   profile: require './profile' # Profile class
 ```
