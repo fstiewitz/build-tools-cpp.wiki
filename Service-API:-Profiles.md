@@ -84,6 +84,8 @@ class Modelsim
 
 * `in`: This function is called once per line and is responsible for printing and linting errors and warnings by using the functions in `@output`.
 
+* `clear`: This function is optional and (if provided) is called once per executed command. You should implement this function if your compiler has more complex error messages, i.e. because they span multiple lines.
+
 * `@output.absolutePath`: Helper function which returns the absolute path to a given relative path (relative to the command's working directory) or `undefined` if the file does not exist. Unused in most cases.
 
 * `@output.createMessage`: Helper function which creates a linter-compatible object from a build-tools-compatible object. Unused in most cases.
