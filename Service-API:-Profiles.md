@@ -70,7 +70,7 @@ class Modelsim
 * `@profile_name`: Nice name which is displayed in the settings view.
 * `scopes`: Array of scope selectors. The scope selectors will be translated into file extensions which will then be used to find file coordinates.
 * `default_extensions`: Array of file extensions should the scope selectors in `scopes` not exist (i.e. because the necessary language package has not been installed)
-* `files`: This function is called once per line and should return an array of file objects.
+* `files`: `(line)`: _Required_ This function is called once per line and should return an array of file objects.
 
 ```coffee
 {
@@ -82,13 +82,13 @@ class Modelsim
 }
 ```
 
-* `in`: This function is called once per line and is responsible for printing and linting errors and warnings by using the functions in `@output`.
+* `in`: `line`: _Required_ This function is called once per line and is responsible for printing and linting errors and warnings by using the functions in `@output`.
 
-* `clear`: This function is optional and (if provided) is called once per executed command. You should implement this function if your compiler has more complex error messages, i.e. because they span multiple lines.
+* `clear`: _Optional_ This function (if provided) is called once per executed command. You should implement this function if your compiler has more complex error messages, i.e. because they span multiple lines.
 
-* `@output.absolutePath`: Helper function which returns the absolute path to a given relative path (relative to the command's working directory) or `undefined` if the file does not exist. Unused in most cases.
+* `@output.absolutePath`: `relpath`: Helper function which returns the absolute path to a given relative path (relative to the command's working directory) or `undefined` if the file does not exist. Unused in most cases.
 
-* `@output.createMessage`: Helper function which creates a linter-compatible object from a build-tools-compatible object. Unused in most cases.
+* `@output.createMessage`: `message`: Helper function which creates a linter-compatible object from a build-tools-compatible object. Unused in most cases.
 Input:
 
 ```coffee
@@ -103,7 +103,7 @@ Input:
 
 Output: see [Linter API](https://github.com/atom-community/linter/wiki/Linter-API)
 
-* `@output.print`: Helper function which re-prints the current line in a new color based on the given input object. If this function is not called in `in` then the line will stay uncolored.
+* `@output.print`: `match`: Helper function which re-prints the current line in a new color based on the given input object. If this function is not called in `in` then the line will stay uncolored.
 
 ```coffee
 {
@@ -113,15 +113,15 @@ Output: see [Linter API](https://github.com/atom-community/linter/wiki/Linter-AP
 }
 ```
 
-* `@output.replacePrevious`: Same as `@output.print` but takes an array of objects and replaces the lines **before** the current line.
+* `@output.replacePrevious`: `[matches]`: Same as `@output.print` but takes an array of objects and replaces the lines **before** the current line.
 
-* `@output.pushLinterMessage`: Helper function which sends a linter object to Linter. Always use `@output.lint` because `pushLinterMessage` does not perform a validity check!
+* `@output.pushLinterMessage`: `message`: Helper function which sends a linter object to Linter. Always use `@output.lint` because `pushLinterMessage` does not perform a validity check!
 
-* `@output.createExtensionString`: Helper function which takes an array of scope selectors and an array of file extensions to generate the extension string used in regular expressions. See the example profile's constructor.
+* `@output.createExtensionString`: `[scopes], [defaults]`: Helper function which takes an array of scope selectors and an array of file extensions to generate the extension string used in regular expressions. See the example profile's constructor.
 
-* `@output.createRegex`: Helper function which takes a xregexp string and an extension string to return a `XRegExp` object with `xni` flags. `(?extensions)` in the xregexp string will be replaced with the extension string.
+* `@output.createRegex`: `regex_string, extensions`: Helper function which takes a xregexp string and an extension string to return a `XRegExp` object with `xni` flags. `(?extensions)` in the xregexp string will be replaced with the extension string.
 
-* `@output.lint`: Helper function which takes a match, performs a validity check, converts it and then sends it to Linter. At least `file`, `row`, `type` and `message` have to exist. If `col` is `undefined` the whole line will be highlighted. Can include a `trace` object (see [Linter API](https://github.com/atom-community/linter/wiki/Linter-API)) for details.
+* `@output.lint`: `match`: Helper function which takes a match, performs a validity check, converts it and then sends it to Linter. At least `file`, `row`, `type` and `message` have to exist. If `col` is `undefined` the whole line will be highlighted. Can include a `trace` object (see [Linter API](https://github.com/atom-community/linter/wiki/Linter-API)) for details.
 
 ## Regular expressions
 `build-tools` profiles uses [XRegExp](http://xregexp.com/) to parse lines but you are free to use whatever you like as long as the result is the same. The advantage of `XRegExp` is that it allows named capture groups, which means that `XRegExp`'s `xexec` function returns an object that already has most of the properties for `@output.print`, `@output.lint` and `files`. You only have to add properties that can not be read from the given input (e.g. you have to provide `type` manually if the program's output never mentions the message type).
