@@ -5,7 +5,7 @@ activate: (command, project, input) ->
 deactivate: ->
 ```
 
-* `activate` is called when the module is needed for the first time with the constructors for [Commands](Documentation:-Commands), [Projects]() and a reference to the [Input module]().
+* `activate` is called when the module is needed for the first time with the constructors for [Commands](https://github.com/deprint/build-tools-cpp/wiki/Documentation:-Commands), [Projects](https://github.com/deprint/build-tools-cpp/wiki/Documentation:-Projects) and a reference to the [Input module](https://github.com/deprint/build-tools-cpp/wiki/Service-API:-Input-Module).
 
 * `deactivate` is called when the providing package or `build-tools` is deactivated.
 
