@@ -5,7 +5,7 @@ activate: (command, project, input) ->
 deactivate: ->
 ```
 
-* `activate` is called when the module is needed for the first time with the constructors for [Commands](), [Projects]() and a reference to the [Input module]().
+* `activate` is called when the module is needed for the first time with the constructors for [Commands](Documentation:-Commands), [Projects]() and a reference to the [Input module]().
 
 * `deactivate` is called when the providing package or `build-tools` is deactivated.
 
