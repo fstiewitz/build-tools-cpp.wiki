@@ -39,9 +39,17 @@ consumeInputModule: ({ProviderModules}) ->
   ProviderModules.addModule 'my-provider', require './provider'
 ```
 
-`view` is explained [here]().
+```json
+"build-tools.provider": {
+  "versions": {
+    "1.0.0": "provideProviderModule"
+  }
+}
+```
 
-`activate` and `deactivate` are explained [here]().
+`view` is explained [here](https://github.com/deprint/build-tools-cpp/wiki/Documentation:-Views).
+
+`activate` and `deactivate` are explained [here](https://github.com/deprint/build-tools-cpp/wiki/Documentation:-activate-and-deactivate).
 
 * `projectPath`: All provided commands should have this as `project`.
 * `filePath`: Path of configuration file. All provided commands should have this as `source`.
