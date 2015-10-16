@@ -30,11 +30,14 @@ consumeConsole: (@console) ->
 * `tab.finishConsole`: Make `filelink`s in your tab view clickable.
 
 ```html
-<span class="filelink" name="filename" row="10" col="1">This is a link</span>
+<span class="filelink" name="filename-or-something-else" row="10" col="1">This is a link</span>
 ```
 
-The above `<span>` can be made clickable with `tab.finishConsole` and when you click on the link it will make a call to `atom.workspace.open` with `name`, `row` and `col` as parameters.
+The above `<span>` can be made clickable with `tab.finishConsole`. By default it will call `atom.workspace.open` with `name`, `row` and `col` but you can override this by setting your own opener with `tab.setOpener`.
 
+* `tab.setOpener: (callback)`: Set opener callback.
+  * `callback: (element)`: Callback function. If this function returns null then `atom.workspace.open` will be called as a fallback.
+    * `element`: DOM Node of clicked file link.
 * `tab.close`: Close this tab.
 * `tab.onClose: (callback)`: Subscribe to close event.
 * `tab.focus`: Focus tab.
