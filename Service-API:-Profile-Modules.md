@@ -1,38 +1,12 @@
-# Service API: Profiles
-
-A profile is a class that is used by `build-tools` to highlight the output of a program both in-line and in the console view.
-
-## Enable the service
-
-```json
-"providedServices": {
-  "build-tools.profile": {
-    "versions": {
-      "1.0.0": "provideProfile"
-    }
-  }
-}
-```
-
-## Provide the profile
+A profile is a class that is used by `build-tools` to highlight the output of a program and send the results to output modules.
 
 ```coffee
-provideProfile: ->
-  key: 'test' # Unique key for internal use
-  profile: require './profile' # Profile class
-```
+class MyProfile
+  @profile_name: 'My Profile'
 
-## Profile class
+  scopes: ['text.plain']
 
-You should take a look at the [core profiles](https://github.com/deprint/build-tools-cpp/tree/master/lib/profiles) if you want to develop your own profile class.
-
-```coffee
-class Modelsim
-  @profile_name: 'Modelsim'
-
-  scopes: ['source.vhdl' , 'source.verilog']
-
-  default_extensions: ['vhd', 'vhdl', 'vho', 'v', 'sv', 'vh']
+  default_extensions: ['txt']
 
   regex_string: '
   (?<type> Error|Warning):[ ](?<file> [\\S]+\\.(?extensions))\\((?<row> [\\d]+)\\):[ ](?<message> .+)$
@@ -67,10 +41,21 @@ class Modelsim
       @output.lint m
 ```
 
-* `@profile_name`: Nice name which is displayed in the settings view.
+```coffee
+provideProfileModule: ->
+  key: 'my-profile'
+  profile: require './profile'
+
+# or
+
+consumeInputModule: ({ProfileModules}) ->
+  ProfileModules.addProfile 'my-profile', require './profile'
+```
+
+* `@profile_name`: Name which is displayed in the command view.
 * `scopes`: Array of scope selectors. The scope selectors will be translated into file extensions which will then be used to find file coordinates.
 * `default_extensions`: Array of file extensions should the scope selectors in `scopes` not exist (i.e. because the necessary language package has not been installed)
-* `files`: `(line)`: _Required_ This function is called once per line and should return an array of file objects.
+* `files`: `line`: _Required_ This function is called once per line and should return an array of file objects.
 
 ```coffee
 {
@@ -115,7 +100,7 @@ Output: see [Linter API](https://github.com/atom-community/linter/wiki/Linter-AP
 
 * `@output.replacePrevious`: `[matches]`: Same as `@output.print` but takes an array of objects and replaces the lines **before** the current line.
 
-* `@output.pushLinterMessage`: `message`: Helper function which sends a linter object to Linter. Always use `@output.lint` because `pushLinterMessage` does not perform a validity check!
+* `@output.pushLinterMessage`: `message`: Helper function which sends a linter object to output modules. Always use `@output.lint` because `pushLinterMessage` does not perform a validity check!
 
 * `@output.createExtensionString`: `[scopes], [defaults]`: Helper function which takes an array of scope selectors and an array of file extensions to generate the extension string used in regular expressions. See the example profile's constructor.
 
