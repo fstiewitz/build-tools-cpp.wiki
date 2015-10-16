@@ -17,6 +17,9 @@ class ProviderView extends View
 
   initialize: (@project) ->
 
+  setCallbacks: (@hidePanes, @showPane) ->
+    # Optional
+
   destroy: ->
     # Optional
 ```
@@ -26,6 +29,10 @@ class ProviderView extends View
 The `panel-heading` __must__ have this layout. You can add additional items or buttons in the first div of `panel-heading`.
 
 If you don't want to use `space-pen` then make sure that your class provides a DOM Node as `@element`.
+
+`setCallbacks` provides two functions that can be used to display panes:
+* `hidePanes` hides all panes and displays the provider list.
+* `showPane: (pane)` shows the pane (can be a jQuery or a DOM Node).
 
 ### `edit` property of modifier and output modules
 
