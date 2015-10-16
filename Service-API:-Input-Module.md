@@ -4,6 +4,14 @@ The Input module is a module that packages can consume to execute their own comm
 consumeInputModule: ({Input, ModifierModules, ProfileModules, ProviderModules, OutputModules}) ->
 ```
 
+```json
+"build-tools.input": {
+  "versions": {
+    "^1.0.0": "consumeInputModule"
+  }
+}
+```
+
 ### Input
 * `Input.key: (id)` executes the id-th command (callback function of `build-tools:first/second/third-command`).
 * `Input.keyAsk: (id)` executes the id-th command but allow user to change command string before (callback function of `build-tools:first/second/third-command-ask`).
