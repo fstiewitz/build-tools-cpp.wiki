@@ -47,15 +47,23 @@ consumeInputModule: ({OutputModules}) ->
   OutputModules.addModule 'my-output', require './output'
 ```
 
+```json
+"build-tools.output": {
+  "versions": {
+    "1.0.0": "provideOutputModule"
+  }
+}
+```
+
 A __private__ module will not be displayed in the user interface and does not need `name`, `description`, `edit` and `info`.
 
-`edit` and `info` are explained [here]().
+`edit` and `info` are explained [here](https://github.com/deprint/build-tools-cpp/wiki/Documentation:-Views).
 
-`activate` and `deactivate` are explained [here]().
+`activate` and `deactivate` are explained [here](https://github.com/deprint/build-tools-cpp/wiki/Documentation:-activate-and-deactivate).
 
 * `newQueue` is called with the queue object as an argument (meaning that `queue.queue` is the command array).
 * `newCommand` is called with the command object as an argument.
-* `in`: Called once for each line. `input` is the line and `files` is an array of file objects (see [Profiles]() for details).
+* `in`: Called once for each line. `input` is the line and `files` is an array of file objects (see [Profiles](https://github.com/deprint/build-tools-cpp/wiki/Service-API:-Profile-Modules) for details).
 * `setType`: Should change the type of the last line printed with `in` to `type`.
 * `print`: Re-print the last line. Same arguments as `in`.
 * `replacePrevious`: Receives an array of `print`'s arguments and should re-print the lines __before__ the last line.
