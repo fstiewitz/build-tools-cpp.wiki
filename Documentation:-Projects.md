@@ -24,3 +24,16 @@ The `ProjectConfig` class is available to provider, modifier and output modules 
 * `removeProvider: (index)` removes the index-th provider and saves the config file.
 * `moveProviderUp: (index)` moves index-th provider up and saves the config file.
 * `moveProviderDown: (index)` moves index-th provider down and saves the config file.
+
+* `providers` is an array of providers.
+
+```coffee
+[
+  {
+    key: 'provider-key'
+    config: {} # Provider settings
+    model: # Provider's model property
+    interface: # Instance of model property
+  }
+]
+```
