@@ -26,7 +26,7 @@ Parse the `command` string from the command:
 ##### Step 4.3: Run post-split command modifiers
 
 ##### Step 4.4: Initialize stream parsers
-These classes read the highlighting settings from your command and initialize the regular expressions/highlighing profiles if necessary.
+These classes read the highlighting settings from your command and initialize the regular expressions/highlighting profiles if necessary.
 
 ##### Step 4.5: Initialize output modules with new command
 
