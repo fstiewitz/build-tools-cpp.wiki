@@ -52,6 +52,14 @@ consumeInputModule: ({ProfileModules}) ->
   ProfileModules.addProfile 'my-profile', require './profile'
 ```
 
+```json
+"build-tools.profile": {
+  "versions": {
+    "1.0.0": "provideProfileModule"
+  }
+}
+```
+
 * `@profile_name`: Name which is displayed in the command view.
 * `scopes`: Array of scope selectors. The scope selectors will be translated into file extensions which will then be used to find file coordinates.
 * `default_extensions`: Array of file extensions should the scope selectors in `scopes` not exist (i.e. because the necessary language package has not been installed)
