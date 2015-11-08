@@ -19,12 +19,19 @@ module.exports =
       newQueue: (queue) ->
       newCommand: (command) ->
 
+      setInput: (@input) ->
+      onWrite: (text) ->
+
+      stdout_new: ->
+      stdout_raw: (input) ->
       stdout_in: ({input, files}) ->
       stdout_setType: (type) ->
       stdout_print: ({input, files}) ->
       stdout_replacePrevious: (lines) ->
       stdout_linter: (message) ->
 
+      stderr_new: ->
+      stderr_raw: (input) ->
       stderr_in: ({input, files}) ->
       stderr_setType: (type) ->
       stderr_print: ({input, files}) ->
@@ -63,7 +70,14 @@ A __private__ module will not be displayed in the user interface and does not ne
 
 * `newQueue` is called with the queue object as an argument (meaning that `queue.queue` is the command array).
 * `newCommand` is called with the command object as an argument.
+* `setInput` is called with a function to write to the command's standard input stream.
+* `onWrite` is called every time something writes to stdin with the data that was sent to stdin.
+* `new` is called when build-tools has finished buffering a line and starts the next one.
+* `raw` is called whenever build-tools receives data from one of the output streams.
 * `in`: Called once for each line. `input` is the line and `files` is an array of file objects (see [Profiles](https://github.com/deprint/build-tools-cpp/wiki/Service-API:-Profile-Modules) for details).
+
+Call order: `new` -> one or multiple `raw` -> `in`
+
 * `setType`: Should change the type of the last line printed with `in` to `type`.
 * `print`: Re-print the last line. Same arguments as `in`.
 * `replacePrevious`: Receives an array of `print`'s arguments and should re-print the lines __before__ the last line.
