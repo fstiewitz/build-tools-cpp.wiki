@@ -70,7 +70,7 @@ A __private__ module will not be displayed in the user interface and does not ne
 
 * `newQueue` is called with the queue object as an argument (meaning that `queue.queue` is the command array).
 * `newCommand` is called with the command object as an argument.
-* `setInput` is called with a function to write to the command's standard input stream.
+* `setInput` is called with the input stream of the command (from `child_process` or `pty.js`). Use `@input.write` to write to stdin.
 * `onWrite` is called every time something writes to stdin with the data that was sent to stdin.
 * `new` is called when build-tools has finished buffering a line and starts the next one.
 * `raw` is called whenever build-tools receives data from one of the output streams.
