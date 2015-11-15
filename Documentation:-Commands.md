@@ -63,7 +63,17 @@ stdout:
   profile: 'gcc_clang'
 ```
 
-Example 5: Custom regular expression
+Example 5: pty.js
+
+```coffee
+stdout:
+  pty: true
+  pty_rows: 25
+  pty_cols: 80
+  highlighting: 'nh'
+```
+
+Example 6: Custom regular expression
 
 ```coffee
 stdout:
